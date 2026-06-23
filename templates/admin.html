@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Panel Admin</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="panel">
+    <h1>Panel Administrador - QueueLess AI</h1>
+
+    <div class="stats">
+        <div>Total<br><b>{{ total }}</b></div>
+        <div>En espera<br><b>{{ espera }}</b></div>
+        <div>Llamando<br><b>{{ llamando }}</b></div>
+        <div>Atendidos<br><b>{{ atendidos }}</b></div>
+        <div>Cancelados<br><b>{{ cancelados }}</b></div>
+    </div>
+
+    <a class="logout" href="/llamar_siguiente">🔔 Llamar siguiente</a>
+    <a class="logout" href="/pantalla" target="_blank">📺 Pantalla pública</a>
+    <a class="logout" href="/logout">Cerrar sesión</a>
+
+    <table>
+        <tr>
+            <th>Turno</th>
+            <th>Nombre</th>
+            <th>Institución</th>
+            <th>Servicio</th>
+            <th>Encargado</th>
+            <th>Motivo</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+
+        {% for t in turnos %}
+        <tr>
+            <td>{{ t.codigo_turno }}</td>
+            <td>{{ t.nombre_cliente }}</td>
+            <td>{{ t.institucion }}</td>
+            <td>{{ t.servicio }}</td>
+            <td>{{ t.encargado }}</td>
+            <td>{{ t.motivo }}</td>
+            <td>{{ t.estado }}</td>
+            <td>
+                <a class="btn" href="/atender/{{ t.id }}">Atendido</a>
+                <a class="btn cancel" href="/cancelar/{{ t.id }}">Cancelar</a>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+</div>
+
+</body>
+</html>

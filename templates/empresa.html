@@ -1,0 +1,9 @@
+import qrcode
+
+# Cambia esta IP por la de tu PC si usarás celular
+url = "http://127.0.0.1:5000"
+
+img = qrcode.make(url)
+img.save("static/queueless_qr.png")
+
+print("QR principal generado en static/queueless_qr.png")

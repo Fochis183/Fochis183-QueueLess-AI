@@ -1,0 +1,326 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f3f6fb;
+    color: #111;
+}
+
+.topbar {
+    background: #1f66a8;
+    color: white;
+    padding: 12px 22px;
+}
+
+.topbar h2 {
+    margin: 0;
+    color: white;
+}
+
+.topbar span {
+    color: #ffb703;
+}
+
+.topbar p {
+    margin: 5px 0 0;
+    font-size: 14px;
+}
+
+.hero {
+    width: 72%;
+    margin: 0 auto;
+    background: linear-gradient(135deg, #1f66a8, #0d4375);
+    color: white;
+    text-align: center;
+    padding: 55px 20px;
+    border-radius: 0 0 24px 24px;
+}
+
+.hero h1 {
+    color: white;
+    font-size: 36px;
+    margin-bottom: 8px;
+}
+
+.container {
+    width: 80%;
+    margin: 35px auto;
+    text-align: center;
+}
+
+.subtitulo {
+    color: #555;
+}
+
+.cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin: 38px 0;
+}
+
+.option-card {
+    background: white;
+    text-align: center;
+    padding: 34px 20px;
+    border-radius: 20px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.12);
+    cursor: pointer;
+    transition: 0.3s;
+    border: 2px solid transparent;
+}
+
+.option-card:hover {
+    transform: translateY(-8px);
+    border-color: #1f66a8;
+}
+
+.icon {
+    font-size: 58px;
+    margin-bottom: 10px;
+}
+
+.form-box, .ticket, .login-card {
+    width: 430px;
+    max-width: 92%;
+    margin: 35px auto;
+    background: white;
+    padding: 30px;
+    border-radius: 22px;
+    box-shadow: 0 12px 28px rgba(0,0,0,0.15);
+    text-align: center;
+}
+
+.form-box {
+    display: none;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin: 9px 0;
+    border-radius: 12px;
+    border: 1px solid #ccc;
+    font-size: 15px;
+}
+
+input:focus, select:focus {
+    outline: none;
+    border: 2px solid #1f66a8;
+    box-shadow: 0 0 10px rgba(31,102,168,0.35);
+}
+
+button {
+    width: 100%;
+    padding: 14px;
+    margin-top: 15px;
+    background: #1f66a8;
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+button:hover {
+    background: #0d4375;
+}
+
+a {
+    display: inline-block;
+    margin-top: 15px;
+    color: #1f66a8;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.qr-box {
+    text-align: center;
+    background: white;
+    padding: 22px;
+    border-radius: 20px;
+    width: 300px;
+    max-width: 92%;
+    margin: 30px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.10);
+}
+
+.admin-link {
+    display: block;
+    text-align: center;
+}
+
+.turno-codigo {
+    font-size: 46px;
+    font-weight: bold;
+    background: #001219;
+    padding: 16px;
+    border-radius: 15px;
+    color: #ffb703;
+    box-shadow: 0 0 20px rgba(255,183,3,0.45);
+    margin: 20px 0;
+}
+
+.botones {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 20px;
+    flex-wrap: wrap;
+}
+
+.volver {
+    background: #1f66a8;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+}
+
+.cancelar {
+    background: #c1121f;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+}
+
+.error {
+    background: #ffdddd;
+    color: #b00020;
+    padding: 10px;
+    border-radius: 10px;
+}
+
+.panel {
+    width: 95%;
+    margin: 30px auto;
+    background: white;
+    color: #222;
+    padding: 25px;
+    border-radius: 22px;
+    overflow-x: auto;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.stats div {
+    background: #e9f5f6;
+    padding: 20px;
+    border-radius: 15px;
+    text-align: center;
+    color: #1f66a8;
+}
+
+.stats b {
+    font-size: 28px;
+}
+
+.logout {
+    background: #1f66a8;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 10px;
+    margin-bottom: 15px;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+}
+
+th {
+    background: #1f66a8;
+    color: white;
+}
+
+td, th {
+    padding: 12px;
+    border: 1px solid #ddd;
+    text-align: center;
+}
+
+.btn {
+    background: #0a9396;
+    color: white;
+    padding: 7px 10px;
+    border-radius: 8px;
+    margin: 2px;
+}
+
+.btn.cancel {
+    background: #ae2012;
+}
+
+@media (max-width: 800px) {
+    .hero, .container {
+        width: 92%;
+    }
+
+    .cards {
+        grid-template-columns: 1fr;
+    }
+
+    .stats {
+        grid-template-columns: 1fr;
+    }
+}
+
+.whatsapp {
+    background: #25D366;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+}
+
+.pdf {
+    background: #6c63ff;
+    padding: 12px 18px;
+    border-radius: 10px;
+    color: white;
+}
+
+.pantalla-body {
+    background: #001219;
+    color: white;
+}
+
+.pantalla {
+    text-align: center;
+    padding: 40px;
+}
+
+.pantalla h1 {
+    font-size: 50px;
+    color: #ffb703;
+}
+
+.pantalla-card {
+    background: #003049;
+    padding: 30px;
+    margin: 25px auto;
+    border-radius: 25px;
+    width: 500px;
+    max-width: 90%;
+    box-shadow: 0 0 25px rgba(0, 180, 216, 0.6);
+}
+
+.turno-grande {
+    font-size: 80px;
+    font-weight: bold;
+    color: #00f5d4;
+}
+
+.turno-mediano {
+    font-size: 55px;
+    font-weight: bold;
+    color: #ffb703;
+}

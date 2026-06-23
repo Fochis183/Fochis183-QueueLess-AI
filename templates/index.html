@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>QueueLess AI</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<header class="topbar">
+    <h2>Queue<span>Less AI</span></h2>
+    <p>Tu tiempo vale más que una fila.</p>
+</header>
+
+<section class="hero">
+    <h1>Bienvenido a QueueLess AI</h1>
+    <p>Escanea, elige tu institución y genera tu turno virtual.</p>
+</section>
+
+<main class="container">
+    <h2>¿Dónde deseas atenderte?</h2>
+
+    <div class="cards">
+        <div class="option-card" onclick="seleccionarInstitucion('Hospital')">🏥<h3>Hospital</h3><p>Consultas, laboratorio y farmacia</p></div>
+        <div class="option-card" onclick="seleccionarInstitucion('Municipalidad')">🏛️<h3>Municipalidad</h3><p>Trámites, pagos y jefaturas</p></div>
+        <div class="option-card" onclick="seleccionarInstitucion('Empresa Privada')">🏢<h3>Empresa</h3><p>Atención, ventas y soporte</p></div>
+        <div class="option-card" onclick="seleccionarInstitucion('Universidad')">🎓<h3>Universidad</h3><p>Tesorería, biblioteca y secretaría</p></div>
+        <div class="option-card" onclick="seleccionarInstitucion('Banco')">🏦<h3>Banco</h3><p>Caja, créditos y tarjetas</p></div>
+    </div>
+
+    <div class="form-box" id="formBox">
+        <h2 id="tituloForm">Generar turno</h2>
+
+        <form action="/generar_turno" method="POST">
+            <input type="hidden" name="institucion" id="institucion">
+
+            <input type="text" name="nombre" placeholder="Ingrese su nombre" required>
+
+            <select name="servicio" id="servicio" onchange="cambiarEncargados()" required>
+                <option value="">Seleccione servicio</option>
+            </select>
+
+            <select name="encargado" id="encargado" required>
+                <option value="">Seleccione encargado</option>
+            </select>
+
+            <select name="motivo" id="motivo" required>
+                <option value="">Seleccione motivo</option>
+            </select>
+
+            <button type="submit">Generar turno</button>
+        </form>
+    </div>
+
+    <div class="qr-box">
+        <img src="/static/queueless_qr.png" width="180">
+        <p>Escanea el QR para ingresar desde tu celular.</p>
+    </div>
+
+    <a class="admin-link" href="/login">Administrador</a>
+    <a class="admin-link" href="/pantalla">Pantalla pública</a>
+</main>
+
+<script src="/static/script.js"></script>
+</body>
+</html>

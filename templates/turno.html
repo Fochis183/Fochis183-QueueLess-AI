@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Mi Turno</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="ticket">
+    <h1>Turno generado</h1>
+
+    <div class="turno-codigo">{{ turno.codigo_turno }}</div>
+
+    <p><b>Nombre:</b> {{ turno.nombre_cliente }}</p>
+    <p><b>Institución:</b> {{ turno.institucion }}</p>
+    <p><b>Servicio:</b> {{ turno.servicio }}</p>
+    <p><b>Encargado:</b> {{ turno.encargado }}</p>
+    <p><b>Motivo:</b> {{ turno.motivo }}</p>
+    <p><b>Personas delante:</b> {{ personas_delante }}</p>
+    <p><b>Tiempo estimado:</b> {{ tiempo_estimado }} minutos</p>
+    <p><b>Estado:</b> {{ turno.estado }}</p>
+
+    <div class="botones">
+        <a class="volver" href="/">🔙 Volver</a>
+
+        <a class="cancelar" href="/cancelar_turno/{{ turno.id }}"
+           onclick="return confirm('¿Desea cancelar su turno?')">
+           ❌ Cancelar
+        </a>
+
+        <a class="whatsapp"
+           href="https://wa.me/?text=Mi%20turno%20en%20QueueLess%20AI%20es%20{{ turno.codigo_turno }}%20-%20{{ turno.institucion }}%20-%20{{ turno.servicio }}%20-%20Tiempo%20estimado:%20{{ tiempo_estimado }}%20minutos"
+           target="_blank">
+           📱 WhatsApp
+        </a>
+
+        <a class="pdf" href="/ticket_pdf/{{ turno.id }}">📄 Descargar ticket</a>
+    </div>
+</div>
+
+</body>
+</html>

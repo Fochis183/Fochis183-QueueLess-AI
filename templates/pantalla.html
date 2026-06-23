@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="refresh" content="5">
+    <title>Pantalla Pública</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #001219;
+            color: white;
+            text-align: center;
+        }
+
+        header {
+            background: #003049;
+            padding: 25px;
+        }
+
+        header h1 {
+            margin: 0;
+            color: #ffb703;
+            font-size: 55px;
+        }
+
+        .contenedor {
+            display: flex;
+            justify-content: center;
+            gap: 40px;
+            margin-top: 50px;
+            flex-wrap: wrap;
+        }
+
+        .card {
+            background: #003049;
+            width: 430px;
+            padding: 30px;
+            border-radius: 25px;
+            box-shadow: 0 0 25px rgba(0, 245, 212, 0.5);
+        }
+
+        .card h2 {
+            font-size: 32px;
+            color: #ffffff;
+        }
+
+        .turno-actual {
+            font-size: 85px;
+            font-weight: bold;
+            color: #00f5d4;
+        }
+
+        .turno-siguiente {
+            font-size: 70px;
+            font-weight: bold;
+            color: #ffb703;
+        }
+
+        .dato {
+            font-size: 24px;
+        }
+
+        .espera {
+            margin-top: 40px;
+            font-size: 34px;
+        }
+
+        footer {
+            margin-top: 50px;
+            color: #ffb703;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h1>QUEUELESS AI</h1>
+    <p>Sistema Inteligente de Gestión de Turnos</p>
+</header>
+
+<div class="contenedor">
+
+    <div class="card">
+        <h2>Turno actual</h2>
+
+        {% if actual %}
+            <div class="turno-actual">{{ actual.codigo_turno }}</div>
+            <p class="dato">{{ actual.institucion }}</p>
+            <p class="dato">{{ actual.servicio }}</p>
+            <p class="dato">{{ actual.encargado }}</p>
+            <h3 style="color:#00f5d4;">✅ Pase por favor</h3>
+        {% else %}
+            <div class="turno-actual">---</div>
+            <p class="dato">Esperando llamado</p>
+        {% endif %}
+    </div>
+
+    <div class="card">
+        <h2>Siguiente turno</h2>
+
+        {% if siguiente %}
+            <div class="turno-siguiente">{{ siguiente.codigo_turno }}</div>
+            <p class="dato">{{ siguiente.servicio }}</p>
+            <p class="dato">{{ siguiente.encargado }}</p>
+        {% else %}
+            <div class="turno-siguiente">---</div>
+            <p class="dato">No hay turnos en espera</p>
+        {% endif %}
+    </div>
+
+</div>
+
+<div class="espera">
+    Personas esperando: <b>{{ espera }}</b>
+</div>
+
+<footer>
+    Tu tiempo vale más que una fila
+</footer>
+
+{% if actual %}
+<script>
+    let texto = "Turno {{ actual.codigo_turno }}, acercarse a {{ actual.encargado }}";
+    let voz = new SpeechSynthesisUtterance(texto);
+    voz.lang = "es-ES";
+    voz.rate = 0.9;
+    speechSynthesis.speak(voz);
+</script>
+{% endif %}
+
+</body>
+</html>
